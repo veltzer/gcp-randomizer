@@ -113,8 +113,11 @@ def redirect_to_canonical_host() -> WerkzeugResponse | None:
 
 @app.context_processor
 def inject_build_details():
-    """ make the footer's provenance (`site`) and the page's canonical address available to every template """
-    return {"site": provenance(), "canonical_url": canonical_url()}
+    """ make the footer's provenance (`site`), the page's canonical address and the site's own available to every template """
+    address = canonical_url()
+    # the site itself, for the whole addresses the card of a shared link needs (og:image)
+    origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(address))
+    return {"site": provenance(), "canonical_url": address, "origin": origin}
 
 MODES = [
     "Ionian",

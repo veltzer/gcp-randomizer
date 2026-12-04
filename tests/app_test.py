@@ -20,6 +20,19 @@ def test_get():
         assert mode.encode() in response.body
 
 
+def test_a_shared_link_shows_a_card():
+    """ Both pages say what a link to the site looks like when shared, with whole addresses. """
+    application = webtest.TestApp(main.app)
+
+    for path in ('/', '/general'):
+        page = application.get(path)
+        assert '<meta property="og:image" content="http://localhost/static/social-card.png">' in page.text
+        assert '<meta name="twitter:card" content="summary_large_image">' in page.text
+    picture = application.get('/static/social-card.png')
+    assert picture.content_type == "image/png"
+    assert picture.body[:8] == b"\x89PNG\r\n\x1a\n"
+
+
 def test_version():
     """ GET /app/version reports the deploy stamp and the serving revision. """
     application = webtest.TestApp(main.app)

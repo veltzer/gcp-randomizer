@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+The picture a link to the site shows when it is shared (Open Graph og:image,
+Twitter's summary_large_image): 1200x630. Rendered to
+src/static/social-card.png by scripts/social_card.sh; edit this, then run that.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Randomizer social card</title>
+		<style>
+			html, body { margin: 0; }
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				display: flex;
+				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+				color: #fff;
+				background:
+					radial-gradient(55% 55% at 12% 10%, rgb(244 114 182 / 30%), transparent 70%),
+					radial-gradient(45% 55% at 88% 90%, rgb(96 165 250 / 30%), transparent 70%),
+					linear-gradient(160deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+			}
+			.copy {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				padding: 0 20px 0 80px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				font-size: 40px;
+				font-weight: 700;
+			}
+			.brand img { width: 64px; height: 64px; }
+			h1 {
+				margin: 44px 0 22px;
+				font-size: 60px;
+				line-height: 1.08;
+				letter-spacing: -0.01em;
+			}
+			p {
+				margin: 0;
+				max-width: 640px;
+				font-size: 27px;
+				line-height: 1.4;
+				color: #c7d2fe;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-top: 40px;
+			}
+			.chips span {
+				padding: 8px 18px;
+				border-radius: 999px;
+				font-size: 22px;
+				background: rgb(255 255 255 / 12%);
+				border: 1px solid rgb(255 255 255 / 22%);
+			}
+			.art {
+				width: 420px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding-right: 50px;
+			}
+			.list {
+				width: 300px;
+				padding: 26px 30px;
+				border-radius: 28px;
+				background: rgb(255 255 255 / 10%);
+				border: 1px solid rgb(255 255 255 / 22%);
+				transform: rotate(3deg);
+			}
+			.list div {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 9px 0;
+				font-size: 30px;
+				font-weight: 600;
+			}
+			.list div + div { border-top: 1px solid rgb(255 255 255 / 14%); }
+			.list b {
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 20px;
+				background: #2563eb;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="copy">
+			<div class="brand">
+				<img src="../src/static/favicon.svg" alt="">
+				Randomizer
+			</div>
+			<h1>What to practice next? Let the die decide.</h1>
+			<p>The seven music modes, or any list of your own, in a new random order every time.</p>
+			<div class="chips">
+				<span>Music modes</span>
+				<span>Your own list</span>
+				<span>A fresh order each time</span>
+			</div>
+		</div>
+		<div class="art">
+			<div class="list">
+				<div><b>1</b>Lydian</div>
+				<div><b>2</b>Dorian</div>
+				<div><b>3</b>Locrian</div>
+				<div><b>4</b>Ionian</div>
+				<div><b>5</b>Aeolian</div>
+				<div><b>6</b>Phrygian</div>
+				<div><b>7</b>Mixolydian</div>
+			</div>
+		</div>
+	</body>
+</html>
