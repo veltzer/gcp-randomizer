@@ -146,7 +146,7 @@ def redirect_to_canonical_host() -> WerkzeugResponse | None:
     revision can still be asked directly what it is.
     """
     host = app.config["CANONICAL_HOST"]
-    if not host or request.host == host or request.path == "/app/version":
+    if not host or request.host == host or request.path in ("/app/health", "/app/version"):
         return None
     url = urllib.parse.urlsplit(request.url)._replace(scheme="https", netloc=host).geturl()
     return redirect(url, code=308)
@@ -169,6 +169,12 @@ MODES = [
     "Aeolian",
     "Locrian"
 ]
+
+@app.route("/app/health", methods=["GET"])
+def health() -> Response:
+    """ The server is up and answering. """
+    return jsonify({"status": "ok"})
+
 
 @app.route("/app/version", methods=["GET"])
 def version():
