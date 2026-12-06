@@ -147,8 +147,14 @@ def version():
 
 @app.route("/favicon.ico", methods=["GET"])
 def favicon() -> Response:
-    """ the site icon, for clients that ask for /favicon.ico without reading a page's <link rel="icon"> """
-    return app.send_static_file("favicon.svg")
+    """
+    The site's icon at the address browsers and other clients ask for without
+    reading a page's <link rel="icon">: the same SVG the pages name, which
+    every current browser takes at this address too. Kept a day.
+    """
+    response = app.send_static_file("favicon.svg")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
 
 
 @app.route("/")

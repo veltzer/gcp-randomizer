@@ -56,6 +56,7 @@ def test_favicon():
     response = application.get('/favicon.ico')
     assert response.content_type == "image/svg+xml"
     assert response.body == icon.body
+    assert "max-age=86400" in response.headers["Cache-Control"]
 
 
 def test_stylesheet():
