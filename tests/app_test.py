@@ -34,13 +34,14 @@ def test_a_shared_link_shows_a_card():
 
 
 def test_version():
-    """ GET /app/version reports the deploy stamp and the serving revision. """
+    """ GET /app/version reports the deploy stamp, when the image was built, when the server started and the serving revision. """
     application = webtest.TestApp(main.app)
 
     response = application.get('/app/version')
     assert response.status_int == 200
-    for key in ("deploy_date", "git_describe", "revision"):
+    for key in ("deploy_date", "git_describe", "built_at", "revision"):
         assert key in response.json
+    assert response.json["started_at"].endswith("+00:00")
 
 
 def test_favicon():

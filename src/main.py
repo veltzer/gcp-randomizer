@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 
 # build_info.json is written next to src/, at the repo (and image) root.
 BUILD_INFO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build_info.json")
+# build_time is written next to it when the image is built (Dockerfile).
+BUILD_TIME = os.path.join(os.path.dirname(BUILD_INFO), "build_time")
 
 # where the code lives, for the footer's "built from" line
 REPO = "veltzer/gcp-randomizer"
@@ -30,23 +32,31 @@ app.config["CANONICAL_HOST"] = os.environ.get("CANONICAL_HOST", "")
 
 
 def load_build_info():
-    """ Load the deploy stamp written by gcloud_deploy.sh; absent in dev. """
+    """ Load the deploy stamp written by gcloud_deploy.sh and built_at, when the image was built; both absent in dev. """
     try:
         with open(BUILD_INFO, encoding="UTF8") as fp:
             info = json.load(fp)
     except FileNotFoundError:
         info = {"deploy_date": "unknown", "git_describe": "dev"}
+    try:
+        with open(BUILD_TIME, encoding="UTF8") as fp:
+            info["built_at"] = fp.read().strip()
+    except FileNotFoundError:
+        info["built_at"] = "unknown"
     app.config["build_info"] = info
+    # when this server started (UTC)
+    app.config["started_at"] = datetime.now(UTC).isoformat(timespec="seconds")
 
 
 load_build_info()
 
 
 def build_details():
-    """ the deploy stamp plus the serving revision, for /app/version and page footers """
+    """ the deploy stamp, built_at, started_at and the serving revision, for /app/version and page footers """
     info = dict(app.config["build_info"])
     # Cloud Run injects the serving revision name at runtime.
     info["revision"] = os.environ.get("K_REVISION", "local")
+    info["started_at"] = app.config["started_at"]
     return info
 
 
@@ -131,7 +141,7 @@ MODES = [
 
 @app.route("/app/version", methods=["GET"])
 def version():
-    """ the deploy stamp and the serving revision """
+    """ the build serving: deploy_date and git_describe (the deploy stamp), built_at, started_at and revision """
     return jsonify(build_details())
 
 
