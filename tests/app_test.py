@@ -127,7 +127,7 @@ def test_canonical_host(monkeypatch: pytest.MonkeyPatch):
     application = webtest.TestApp(main.app)
 
     response = application.get('/general?x=1', extra_environ={"HTTP_HOST": "randomizer-123.us-central1.run.app"})
-    assert response.status_int == 308
+    assert response.status_int == 302
     assert response.location == "https://randomizer.veltzer.org/general?x=1"
     # a revision can still be asked what it is on any hostname
     assert application.get('/app/version', extra_environ={"HTTP_HOST": "randomizer-123.us-central1.run.app"}).status_int == 200

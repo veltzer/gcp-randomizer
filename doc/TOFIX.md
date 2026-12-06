@@ -4,8 +4,6 @@ Findings from a code scan on 2026-10-04.
 
 ## Medium
 
-- `pyproject.toml:10` - `webtest` is a runtime dependency, but only `tests/app_test.py:3` imports it; it ends up in the Cloud Run image via `uv sync --frozen --no-dev` (`Dockerfile:13`). Move it to the `dev` dependency group next to `types-WebTest`.
-- `support/gjslint.cfg`, `support/jsl.conf` - configs for Closure Linter and JavaScript Lint, two dead JS linters nothing invokes; the repo has no JavaScript besides one inline `onclick` (`src/templates/index.html:58`). Delete `support/`.
 - `src/templates/index.html:51-58`, `src/templates/general.html:15-20` - the `/general` free-form randomizer (`src/main.py:69`) is not linked from the landing page and has no link back, so it is reachable only by typing the URL. Add navigation links between the two pages.
 
 ## Low
