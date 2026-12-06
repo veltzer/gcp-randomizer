@@ -144,3 +144,22 @@ def test_no_canonical_host():
     response = application.get('/', extra_environ={"HTTP_HOST": "anything.example"})
     assert response.status_int == 200
     assert b'<link rel="canonical" href="http://anything.example/">' in response.body
+
+
+def test_security_headers():
+    """ Every page says what it may load and that it may not be framed; the other headers go on every response. """
+    application = webtest.TestApp(main.app)
+
+    page = application.get('/')
+    csp = page.headers["Content-Security-Policy"]
+    assert csp.startswith("default-src 'self'; ")
+    assert csp.endswith("object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+    icon = application.get('/static/favicon.svg')
+    # an SVG keeps its inline styles: no CSP on what is not a page
+    assert "Content-Security-Policy" not in icon.headers
+    for response in (page, icon):
+        assert response.headers["X-Frame-Options"] == "DENY"
+        assert response.headers["X-Content-Type-Options"] == "nosniff"
+        assert response.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+        # https only is said on Cloud Run, never in development
+        assert "Strict-Transport-Security" not in response.headers
